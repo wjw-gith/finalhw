@@ -51,7 +51,7 @@ QString TaskDialog::taskName() const
 
 QString TaskDialog::startTime() const
 {
-    return m_startEdit->dateTime().toString("yyyy-MM-dd HH:mm:ss");
+    return m_startEdit->dateTime().toString("yyyy-MM-dd HH:mm");
 }
 
 QString TaskDialog::priority() const
@@ -66,7 +66,7 @@ QString TaskDialog::category() const
 
 QString TaskDialog::remindTime() const
 {
-    if (m_remindEdit->dateTime() != m_remindEdit->minimumDateTime())
+    if (m_remindEdit->dateTime() == m_remindEdit->minimumDateTime())
 	{
 		return "";
 	}

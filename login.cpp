@@ -28,12 +28,15 @@ LoginDialog::LoginDialog(UserManager *userManager, QWidget *parent)
 	connect(loginBtn, &QPushButton::clicked, this, &LoginDialog::onLogin);
 	connect(regBtn, &QPushButton::clicked, [this]()
 		{
-            m_userManager->registerUser(m_userEdit->text(), m_passEdit->text());
-			if (m_userEdit->text().isEmpty() || m_passEdit->text().isEmpty())
-			{
+            if (m_userEdit->text().isEmpty() || m_passEdit->text().isEmpty())
+            {
 				QMessageBox::warning(this, "Error", "Username and password cannot be empty");
+                return;
 			}
-			QMessageBox::information(this, "Success", "Registration succeeded, please login");
+            if (m_userManager->registerUser(m_userEdit->text(), m_passEdit->text()))
+            {
+                QMessageBox::information(this, "Success", "Registration succeeded, please login");
+            }
 		});
 }
 
@@ -46,6 +49,7 @@ void LoginDialog::onLogin()
 {
     if (m_userManager->authenticate(m_userEdit->text(), m_passEdit->text()))
 	{
+        m_username = m_userEdit->text();
 		accept();
 	}
 	else
