@@ -64,19 +64,7 @@ int runCommandLine(int argc, char *argv[])
     }
     else if (cmd == "showtask")
     {
-        QString day, month;
-        for (int i = 4; i < argc; ++i)
-        {
-            if (QString(argv[i]) == "--day" && i + 1 < argc)
-            {
-                day = argv[++i];
-            }
-            else if (QString(argv[i]) == "--month" && i + 1 < argc)
-            {
-                month = argv[++i];
-            }
-        }
-        QVector<Task> tasks = tm.getTasks(day, month);
+        QVector<Task> tasks = tm.getTasks();
         cout << left << setw(12) << "ID" << setw(20) << "Name" << setw(18) << "Start Time"
              << setw(8) << "Priority" << setw(8) << "Category" << setw(18) << "Reminder\n";
         cout << string(84, '-') << "\n";

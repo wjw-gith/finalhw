@@ -13,9 +13,6 @@ MainWindow::MainWindow(const QString &username, QWidget *parent)
     setWindowTitle("Schedule - " + m_username);
     m_taskManager = new TaskManager(m_username);
 
-    connect(ui->filterCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &MainWindow::refreshTable);
-    connect(ui->dateEdit, &QDateEdit::dateChanged, this, &MainWindow::refreshTable);
     connect(ui->addBtn, &QPushButton::clicked, this, &MainWindow::onAddTask);
     connect(ui->delBtn, &QPushButton::clicked, this, &MainWindow::onDeleteTask);
 
@@ -34,18 +31,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::refreshTable()
 {
-    QString day, month;
-    int idx = ui->filterCombo->currentIndex();
-    if (idx == 1)
-    {
-        day = ui->dateEdit->date().toString("yyyy-MM-dd");
-    }
-    else if (idx == 2)
-    {
-        month = ui->dateEdit->date().toString("yyyy-MM");
-    }
-
-    QVector<Task> tasks = m_taskManager->getTasks(day, month);
+    QVector<Task> tasks = m_taskManager->getTasks();
     ui->taskTable->setRowCount(tasks.size());
     for (int i = 0; i < tasks.size(); ++i)
     {
