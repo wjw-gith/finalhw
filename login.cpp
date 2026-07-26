@@ -17,7 +17,7 @@ LoginDialog::LoginDialog(UserManager *userManager, QWidget *parent)
 
 	QVBoxLayout *lay = new QVBoxLayout(this);
 	lay->addWidget(new QLabel("Username:"));
-	lay->addWidget(m_usrEdit);
+    lay->addWidget(m_userEdit);
 	lay->addWidget(new QLabel("Password:"));
 	lay->addWidget(m_passEdit);
 	QHBoxLayout *btnLay = new QHBoxLayout;
@@ -28,7 +28,7 @@ LoginDialog::LoginDialog(UserManager *userManager, QWidget *parent)
 	connect(loginBtn, &QPushButton::clicked, this, &LoginDialog::onLogin);
 	connect(regBtn, &QPushButton::clicked, [this]()
 		{
-			m_userManager->registerUsr(m_userEdit->text(), m_passEdit->text());
+            m_userManager->registerUser(m_userEdit->text(), m_passEdit->text());
 			if (m_userEdit->text().isEmpty() || m_passEdit->text().isEmpty())
 			{
 				QMessageBox::warning(this, "Error", "Username and password cannot be empty");
@@ -44,13 +44,12 @@ QString LoginDialog::username() const
 
 void LoginDialog::onLogin()
 {
-	if (m_userManager->authentcate(m_userEdit->text(), m_passEdit->text()))
+    if (m_userManager->authenticate(m_userEdit->text(), m_passEdit->text()))
 	{
 		accept();
 	}
 	else
 	{
-		m_username = m_userEdit->text();
 		QMessageBox::warning(this, "Error", "Invalid username or password");
 	}
 }

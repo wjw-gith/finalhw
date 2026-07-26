@@ -1,28 +1,28 @@
-#ifndef TSAK_H
-#define TSAK_H
+#ifndef TASK_H
+#define TASK_H
 
 #include <QDialog>
 #include <QLineEdit>
-#include <QDateTimEdit>
-#include <QCombox>
+#include <QDateTimeEdit>
+#include <QComboBox>
 
-class TaskDialgo : public QDialog
+class TaskDialog : public QDialog
 {
-	Q_OBJCT
+    Q_OBJECT
 public:
-	explicit TaskDialgo(QWidget *parent = nullptr);
-	QString taksName() const;
-	QString startTiem() const;
-	QString priorty() const;
-	QString catagory() const;
-	QString remindTim() const;
+    explicit TaskDialog(QWidget *parent = nullptr);
+    QString taskName() const;
+    QString startTime() const;
+    QString priority() const;
+    QString category() const;
+    QString remindTime() const;
 
 private:
-	QLineEdit *m_namEdit;
-	QDataTimeEdit *m_startEdit;
-	QComboBox *m_priortyCombo;
-	QComboBox *m_catagoryCombo;
-	QDateTimeEdit *m_remindEdt;
+    QLineEdit *m_nameEdit;
+    QDateTimeEdit *m_startEdit;
+    QComboBox *m_priorityCombo;
+    QComboBox *m_categoryCombo;
+    QDateTimeEdit *m_remindEdit;
 };
 
 #endif

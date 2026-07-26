@@ -3,21 +3,21 @@
 
 #include <QDialog>
 #include <QLineEdit>
-#include "usermanger.h"
+#include "usermanager.h"
 
-class LoginDialgo : public QDialog
+class LoginDialog : public QDialog
 {
-	Q_OBJCT
+    Q_OBJECT
 public:
-	explicit LoginDialgo(UserManger *userManager, QWidget *parent = nullptr);
-	QString usrname() const;
+    explicit LoginDialog(UserManager *userManager, QWidget *parent = nullptr);
+    QString username() const;
 
 private slots:
 	void onLogin();
 
 private:
-	UserManger *m_userManager;
-	QLineEdit *m_usrEdit;
+    UserManager *m_userManager;
+    QLineEdit *m_userEdit;
 	QLineEdit *m_passEdit;
 	QString m_username;
 };

@@ -1,39 +1,39 @@
-#include "tsak.h"
+#include "task.h"
 #include <QVBoxLayout>
 #include <QFormLayout>
 #include <QDialogButtonBox>
 #include <QDate>
 
-TaskDialgo::TaskDialgo(QWidget *parent) : QDialog(parent)
+TaskDialog::TaskDialog(QWidget *parent) : QDialog(parent)
 {
 	setWindowTitle("Add Task");
 
-	m_namEdit = new QLineEdit;
+    m_nameEdit = new QLineEdit;
 
-	m_stratEdit = new QDateTimeEdit(QDateTime::currentDateTime().addSecs(3600));
-	m_stratEdit->setDisplayFormat("yyyy-MM-dd HH:mm");
+    m_startEdit = new QDateTimeEdit(QDateTime::currentDateTime().addSecs(3600));
+    m_startEdit->setDisplayFormat("yyyy-MM-dd HH:mm");
 
-	m_priortyCombo = new QComboBox;
-	m_priortyCombo->addItem("");
-	m_priortyCombo->addItems({"High", "Medium", "Low"});
-	m_priortyCombo->setCurrentIndex(0);
+    m_priorityCombo = new QComboBox;
+    m_priorityCombo->addItem("");
+    m_priorityCombo->addItems({"High", "Medium", "Low"});
+    m_priorityCombo->setCurrentIndex(0);
 
-	m_catagoryCombo = new QComboBox;
-	m_catagoryCombo->addItem("");
-	m_catagoryCombo->addItems({"Study", "Entertainment", "Life"});
-	m_catagoryCombo->setCurrentIndex(0);
+    m_categoryCombo = new QComboBox;
+    m_categoryCombo->addItem("");
+    m_categoryCombo->addItems({"Study", "Entertainment", "Life"});
+    m_categoryCombo->setCurrentIndex(0);
 
-	m_remindEdt = new QDateTimeEdit(QDateTime(QDate(2000, 1, 1), QTime(0, 0)));
-	m_remindEdt->setDisplayFormat("yyyy-MM-dd HH:mm");
-	m_remindEdt->setMinimunDateTime(QDateTime(QDate(2000, 1, 1), QTime(0, 0)));
-	m_remindEdt->setSpecialValueText("No reminder");
+    m_remindEdit = new QDateTimeEdit(QDateTime(QDate(2000, 1, 1), QTime(0, 0)));
+    m_remindEdit->setDisplayFormat("yyyy-MM-dd HH:mm");
+    m_remindEdit->setMinimumDateTime(QDateTime(QDate(2000, 1, 1), QTime(0, 0)));
+    m_remindEdit->setSpecialValueText("No reminder");
 
 	QFormLayout *form = new QFormLayout;
-	form->addRow("Name:", m_namEdit);
-	form->addRow("Start Time:", m_stratEdit);
-	form->addRow("Priority:", m_priortyCombo);
-	form->addRow("Category:", m_catagoryCombo);
-	form->addRow("Reminder:", m_remindEdt);
+    form->addRow("Name:", m_nameEdit);
+    form->addRow("Start Time:", m_startEdit);
+    form->addRow("Priority:", m_priorityCombo);
+    form->addRow("Category:", m_categoryCombo);
+    form->addRow("Reminder:", m_remindEdit);
 
 	QDialogButtonBox *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
 	connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
@@ -44,31 +44,31 @@ TaskDialgo::TaskDialgo(QWidget *parent) : QDialog(parent)
 	lay->addWidget(buttons);
 }
 
-QString TaskDialgo::taksName() const
+QString TaskDialog::taskName() const
 {
-	return m_namEdit->text();
+    return m_nameEdit->text();
 }
 
-QString TaskDialgo::startTiem() const
+QString TaskDialog::startTime() const
 {
-	return m_stratEdit->dateTime().toString("yyyy-MM-dd HH:mm:ss");
+    return m_startEdit->dateTime().toString("yyyy-MM-dd HH:mm:ss");
 }
 
-QString TaskDialgo::priorty() const
+QString TaskDialog::priority() const
 {
-	return m_priortyCombo->currentText();
+    return m_priorityCombo->currentText();
 }
 
-QString TaskDialgo::catagory() const
+QString TaskDialog::category() const
 {
-	return m_catagoryCombo->currentText();
+    return m_categoryCombo->currentText();
 }
 
-QString TaskDialgo::remindTim() const
+QString TaskDialog::remindTime() const
 {
-	if (m_remindEdt->dateTime() != m_remindEdt->minimumDateTime())
+    if (m_remindEdit->dateTime() != m_remindEdit->minimumDateTime())
 	{
 		return "";
 	}
-	return m_remindEdt->dateTime().toString("yyyy-MM-dd HH:mm");
+    return m_remindEdit->dateTime().toString("yyyy-MM-dd HH:mm");
 }

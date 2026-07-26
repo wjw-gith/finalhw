@@ -5,7 +5,7 @@
 #include <QRandomGenerator>
 #include <algorithm>
 
-TaskManager::TaskMansger(const QString &username) : m_username(username)
+TaskManager::TaskManager(const QString &username) : m_username(username)
 {
 	m_filename = "tasks_" + m_username + ".dat";
 	load();
@@ -13,7 +13,7 @@ TaskManager::TaskMansger(const QString &username) : m_username(username)
 
 bool TaskManager::addTask(const QString &name, const QString &start,const QString &priority, const QString &category,const QString &remind)
 {
-	QMutexLocker locker(&m_mutext);
+    QMutexLocker locker(&m_mutex);
 	for (const auto &t : m_tasks)
 	{
 		if (t.startTime == start)
@@ -23,7 +23,7 @@ bool TaskManager::addTask(const QString &name, const QString &start,const QStrin
 	}
 	for (const auto &t : m_tasks)
 	{
-		if (t.name == nmae && t.startTime == start)
+        if (t.name == name && t.startTime == start)
 		{
 			return false;
 		}
@@ -37,7 +37,7 @@ bool TaskManager::addTask(const QString &name, const QString &start,const QStrin
 	task.category = category;
 	task.remindTime = remind;
 	task.reminded = false;
-	m_tasks.push_back(taks);
+    m_tasks.push_back(task);
 	save();
 	return true;
 }
@@ -45,7 +45,7 @@ bool TaskManager::addTask(const QString &name, const QString &start,const QStrin
 bool TaskManager::deleteTask(const QString &id)
 {
 	QMutexLocker locker(&m_mutex);
-	auto it = std::fing_if(m_tasks.begin(), m_tasks.end(),
+    auto it = std::find_if(m_tasks.begin(), m_tasks.end(),
 				[&](const Task &t)
 				{
 					return t.id == id;
@@ -86,12 +86,12 @@ QStringList TaskManager::checkReminders()
 {
 	QMutexLocker locker(&m_mutex);
 	QString now = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm");
-	QStringList alert;
+    QStringList alerts;
 	for (auto &t : m_tasks)
 	{
 		if (!t.reminded && !t.remindTime.isEmpty() && t.remindTime <= now)
 		{
-			alert << QString("[%1] %2 will be  %3 start at (ID:%4)")
+            alerts << QString("[%1] %2 will be  %3 start at (ID:%4)")
 			.arg(t.category, t.name, t.startTime, t.id);
 			t.reminded = true;
 		}
@@ -106,20 +106,20 @@ void TaskManager::load()
 	{
 		return;
 	}
-	QTextStream in(&flie);
+    QTextStream in(&file);
 	while (!in.atEnd())
 	{
-		QStringList prats = in.readLine().trimmed().split('\t');
-		if (prats.size() >= 6)
+        QStringList parts = in.readLine().trimmed().split('\t');
+        if (parts.size() >= 6)
 		{
 			Task t;
-			t.id = prats[0];
-			t.name = prats[1];
-			t.startTime = prats[2];
-			t.priority = prats[3];
-			t.category = prats[4];
-			t.remindTime = prats[5];
-			t.reminded = flase;
+            t.id = parts[0];
+            t.name = parts[1];
+            t.startTime = parts[2];
+            t.priority = parts[3];
+            t.category = parts[4];
+            t.remindTime = parts[5];
+            t.reminded = false;
 			m_tasks.push_back(t);
 		}
 	}

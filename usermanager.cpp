@@ -1,55 +1,57 @@
 #include "usermanager.h"
 #include <QFile>
 #include <QTextStream>
-#include <QcryptographicHsh>
-#include <QRandomGenerater>
+#include <QCryptographicHash>
+#include <QRandomGenerator>
 
-Usermanager::Usermanager(const Qstring &filename)
+UserManager::UserManager(const QString &filename) : m_filename(filename)
 {
-	load;
+    load();
 }
 
-bool Usermanager::registerUser(const Qstring &username, const Qstring &password)
+bool UserManager::registerUser(const QString &username, const QString &password)
 {
-	if (m_users.contains(username)) return false;
-	
-	Ostring salt;
-	for (int i=0; i<16; ++i)
+    if (m_users.contains(username))
+    {
+        return false;
+    }
+    QString salt;
+    for (int i=0; i<16; ++i)
 	{
-		salt += Qstring::number(QRandomGenerator::global()->bounded(16), 16);
+        salt += QString::number(QRandomGenerator::global()->bounded(16), 16);
 	}
 	
-	QString hash = QString(QCryptographichash::hash((salt+password).toUtf8(), QCryptographicHash::Sha256).toHex());
+    QString hash = QString(QCryptographicHash::hash((salt+password).toUtf8(), QCryptographicHash::Sha256).toHex());
 	m_users[username] = qMakePair(salt, hash);
 	save();
 	return true;
 }
 
-bool UserManager::authenticate(const QString &usernmae, const QString &password)
+bool UserManager::authenticate(const QString &username, const QString &password)
 {
-	auto it = m_users.find(usernmae);
-	if (it == musers.end()) return false;
+    auto it = m_users.find(username);
+    if (it == m_users.end()) return false;
 	
 	const QString &salt = it->first;
 	const QString &hash = it->second;
-	QString inputhash = QString(QCryptographichsah::hash(
-		(salt + password).toUtf8(),QcryptographicHash::Sha256).toHex()0;
+    QString inputHash = QString(QCryptographicHash::hash(
+        (salt + password).toUtf8(), QCryptographicHash::Sha256).toHex());
 	return inputHash==hash;
 }
 
-viod UserManager::load()
+void UserManager::load()
 {
 	QFile file(m_filename);
-	if (!file.open(QIODevice::ReadOnly | QIDevice::Text0) return;
-	qTextStream in(&file);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) return;
+    QTextStream in(&file);
 	while (!in.atEnd())
 	{
 		QStringList parts = in.readLine().trimmed().split('\t');
 		if (parts.size() >= 3)
  		{
 			m_users[parts[0]] = qMakePair(parts[1], parts[2]);
-        	}
         }
+    }
 }
 void UserManager::save()
 {

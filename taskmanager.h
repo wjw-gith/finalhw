@@ -21,9 +21,9 @@ class TaskManager
 public:
 	TaskManager(const QString &username);
 	bool addTask(const QString &name, const QString &start,const QString &priority, const QString &category,const QString &remind);
-	bool deleteTask(const QString &id;
+    bool deleteTask(const QString &id);
 	QVector<Task> getTasks(const QString &day = "", const QString &month = "");
-	QStirngList checkReminders();
+    QStringList checkReminders();
 
 private:
 	void load();
@@ -31,9 +31,9 @@ private:
 	QString generateId();
 
 	QString m_username;
-	QString m_fileName;
+    QString m_filename;
 	QVector<Task> m_tasks;
-	QMutex m_mutext;
+    QMutex m_mutex;
 };
 
 #endif

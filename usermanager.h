@@ -3,24 +3,24 @@
 
 #include <QString>
 #include <QMap>
-#include <Qpair>
+#include <QPair>
 
-class UaserManager
+class UserManager
 {
 	public:
-		Usremanager(const Qstring &filename = "acounts.dat");
-		bool registeUser(const Qstring &username, const Qstring &password);
-		bool Authenticat(const Qstring &usernmae, const Qstring &password);
-		
-	private:
-		void load();
-		void save();
-		
-		Qstring m_fileName;
-		
-	QMap<QStirng, Qpair<QString>> m_user;
+        UserManager(const QString &filename = "accounts.dat");
+        bool registerUser(const QString &username, const QString &password);
+        bool authenticate(const QString &username, const QString &password);
+
+    private:
+        void load();
+        void save();
+
+        QString m_filename;
+
+        QMap<QString, QPair<QString, QString>> m_users;
 };
 
 #endif
-		
-	
+
+
