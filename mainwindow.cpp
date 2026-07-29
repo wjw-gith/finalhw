@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 #include "task.h"
 #include <QMessageBox>
+#include <QDebug>
 
 MainWindow::MainWindow(const QString &username, QWidget *parent)
     : QMainWindow(parent)
@@ -14,6 +15,16 @@ MainWindow::MainWindow(const QString &username, QWidget *parent)
 
     connect(ui->addBtn, &QPushButton::clicked, this, &MainWindow::onAddTask);
     connect(ui->delBtn, &QPushButton::clicked, this, &MainWindow::onDeleteTask);
+
+    void (QDateEdit::*dateChangedSignal)(const QDate &) = &QDateEdit::dateChanged;
+    connect(ui->dateEdit, dateChangedSignal, this, &MainWindow::onDateChanged);
+    connect(ui->showAllBtn, &QPushButton::clicked, [this]()
+    {
+        m_showAll = true;
+        refreshTable();
+    });
+
+    ui->dateEdit->setDate(QDate::currentDate());
 
     m_reminderThread = new QThread(this);
     m_reminderWorker = new ReminderWorker(m_taskManager);
@@ -40,9 +51,22 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+void MainWindow::onDateChanged(const QDate &date)
+{
+    Q_UNUSED(date);
+    m_showAll = false;
+    refreshTable();
+}
+
+
 void MainWindow::refreshTable()
 {
-    QVector<Task> tasks = m_taskManager->getTasks();
+    QString day;
+    if (!m_showAll)
+    {
+        day = ui->dateEdit->date().toString("yyyy-MM-dd");
+    }
+    QVector<Task> tasks = m_taskManager->getTasks(day);
     ui->taskTable->setRowCount(tasks.size());
     for (int i = 0; i < tasks.size(); ++i)
     {

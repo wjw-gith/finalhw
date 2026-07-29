@@ -27,6 +27,9 @@ bool UserManager::registerUser(const QString &username, const QString &password)
 	return true;
 }
 
+
+
+
 bool UserManager::authenticate(const QString &username, const QString &password)
 {
     auto it = m_users.find(username);
@@ -38,6 +41,9 @@ bool UserManager::authenticate(const QString &username, const QString &password)
         (salt + password).toUtf8(), QCryptographicHash::Sha256).toHex());
 	return inputHash==hash;
 }
+
+
+
 
 void UserManager::load()
 {
@@ -53,6 +59,9 @@ void UserManager::load()
         }
     }
 }
+
+
+
 void UserManager::save()
 {
 	QFile file(m_filename);

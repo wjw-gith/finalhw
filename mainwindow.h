@@ -23,11 +23,13 @@ private slots:
     void onAddTask();
     void onDeleteTask();
     void onRemindersReady(const QStringList &alerts);
+    void onDateChanged(const QDate &date);
 
 private:
     Ui::MainWindow *ui;
     QString m_username;
     TaskManager *m_taskManager;
+    bool m_showAll = true;
 
     QThread *m_reminderThread;
     ReminderWorker *m_reminderWorker;
