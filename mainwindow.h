@@ -2,7 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QThread>
 #include "taskmanager.h"
+#include "reminderworker.h"
 
 namespace Ui
 {
@@ -20,12 +22,15 @@ private slots:
     void refreshTable();
     void onAddTask();
     void onDeleteTask();
-    void onCheckReminders();
+    void onRemindersReady(const QStringList &alerts);
 
 private:
     Ui::MainWindow *ui;
     QString m_username;
     TaskManager *m_taskManager;
+
+    QThread *m_reminderThread;
+    ReminderWorker *m_reminderWorker;
 };
 
 #endif

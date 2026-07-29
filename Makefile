@@ -59,7 +59,8 @@ SOURCES       = main.cpp \
 		task.cpp \
 		mainwindow.cpp moc_login.cpp \
 		moc_task.cpp \
-		moc_mainwindow.cpp
+		moc_mainwindow.cpp \
+		moc_reminderworker.cpp
 OBJECTS       = main.o \
 		usermanager.o \
 		taskmanager.o \
@@ -68,7 +69,8 @@ OBJECTS       = main.o \
 		mainwindow.o \
 		moc_login.o \
 		moc_task.o \
-		moc_mainwindow.o
+		moc_mainwindow.o \
+		moc_reminderworker.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/unix.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/linux.conf \
@@ -157,7 +159,8 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		taskmanager.h \
 		login.h \
 		task.h \
-		mainwindow.h main.cpp \
+		mainwindow.h \
+		reminderworker.h main.cpp \
 		usermanager.cpp \
 		taskmanager.cpp \
 		login.cpp \
@@ -360,7 +363,7 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents usermanager.h taskmanager.h login.h task.h mainwindow.h $(DISTDIR)/
+	$(COPY_FILE) --parents usermanager.h taskmanager.h login.h task.h mainwindow.h reminderworker.h $(DISTDIR)/
 	$(COPY_FILE) --parents main.cpp usermanager.cpp taskmanager.cpp login.cpp task.cpp mainwindow.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents mainwindow.ui $(DISTDIR)/
 
@@ -394,9 +397,9 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -O2 -std=gnu++1z -Wall -Wextra -dM -E -o moc_predefs.h /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_login.cpp moc_task.cpp moc_mainwindow.cpp
+compiler_moc_header_make_all: moc_login.cpp moc_task.cpp moc_mainwindow.cpp moc_reminderworker.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_login.cpp moc_task.cpp moc_mainwindow.cpp
+	-$(DEL_FILE) moc_login.cpp moc_task.cpp moc_mainwindow.cpp moc_reminderworker.cpp
 moc_login.cpp: login.h \
 		usermanager.h \
 		moc_predefs.h \
@@ -410,9 +413,16 @@ moc_task.cpp: task.h \
 
 moc_mainwindow.cpp: mainwindow.h \
 		taskmanager.h \
+		reminderworker.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/code/Desktop/finalhw/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/code/Desktop/finalhw -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/c++/11 -I/usr/include/x86_64-linux-gnu/c++/11 -I/usr/include/c++/11/backward -I/usr/lib/gcc/x86_64-linux-gnu/11/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include mainwindow.h -o moc_mainwindow.cpp
+
+moc_reminderworker.cpp: reminderworker.h \
+		taskmanager.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/code/Desktop/finalhw/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/code/Desktop/finalhw -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/c++/11 -I/usr/include/x86_64-linux-gnu/c++/11 -I/usr/include/c++/11/backward -I/usr/lib/gcc/x86_64-linux-gnu/11/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include reminderworker.h -o moc_reminderworker.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -438,7 +448,8 @@ compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_ui
 main.o: main.cpp usermanager.h \
 		login.h \
 		mainwindow.h \
-		taskmanager.h
+		taskmanager.h \
+		reminderworker.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o main.cpp
 
 usermanager.o: usermanager.cpp usermanager.h
@@ -456,6 +467,7 @@ task.o: task.cpp task.h
 
 mainwindow.o: mainwindow.cpp mainwindow.h \
 		taskmanager.h \
+		reminderworker.h \
 		ui_mainwindow.h \
 		task.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o mainwindow.cpp
@@ -468,6 +480,9 @@ moc_task.o: moc_task.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mainwindow.o moc_mainwindow.cpp
+
+moc_reminderworker.o: moc_reminderworker.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_reminderworker.o moc_reminderworker.cpp
 
 ####### Install
 

@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "task.h"
-#include <QTimer>
 #include <QMessageBox>
 
 MainWindow::MainWindow(const QString &username, QWidget *parent)
@@ -16,15 +15,27 @@ MainWindow::MainWindow(const QString &username, QWidget *parent)
     connect(ui->addBtn, &QPushButton::clicked, this, &MainWindow::onAddTask);
     connect(ui->delBtn, &QPushButton::clicked, this, &MainWindow::onDeleteTask);
 
-    QTimer *timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &MainWindow::onCheckReminders);
-    timer->start(30000);
+    m_reminderThread = new QThread(this);
+    m_reminderWorker = new ReminderWorker(m_taskManager);
+    m_reminderWorker->moveToThread(m_reminderThread);
+
+    connect(m_reminderThread, &QThread::started, m_reminderWorker, &ReminderWorker::doWork);
+
+    connect(m_reminderWorker, &ReminderWorker::remindersReady,
+        this, &MainWindow::onRemindersReady);
+
+    connect(m_reminderThread, &QThread::finished, m_reminderWorker, &QObject::deleteLater);
+
+    m_reminderThread->start();
 
     refreshTable();
 }
 
 MainWindow::~MainWindow()
 {
+    m_reminderWorker->stop();
+    m_reminderThread->quit();
+    m_reminderThread->wait();
     delete m_taskManager;
     delete ui;
 }
@@ -83,9 +94,8 @@ void MainWindow::onDeleteTask()
     }
 }
 
-void MainWindow::onCheckReminders()
+void MainWindow::onRemindersReady(const QStringList &alerts)
 {
-    QStringList alerts = m_taskManager->checkReminders();
     for (const QString &msg : alerts)
     {
         QMessageBox::information(this, "Schedule Reminder", msg);

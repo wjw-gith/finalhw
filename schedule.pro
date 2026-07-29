@@ -16,7 +16,8 @@ HEADERS += \
 	taskmanager.h \
 	login.h \
 	task.h \
-	mainwindow.h
+	mainwindow.h \
+	reminderworker.h
 
 
 FORMS += \
